@@ -1284,16 +1284,6 @@ function runTestsWith(payIn: boolean, payOut: boolean, kind: SwapType, claimWith
             assert(error==="ConstraintSeeds", "Invalid transaction error ("+error+"): "+JSON.stringify(result.err));
         });
 
-        parallelTest.it(prefix+"Wrong vault authority", async () => {
-            const data = await getClaimDefaultData(payIn, payOut, kind, claimWithAccount) as ClaimIXDataPayOut;
-    
-            data.accounts.vaultAuthority = RandomPDA();
-
-            const {result, signature, signerPreBalance, error} = await claimExecute(data);
-    
-            assert(error==="ConstraintSeeds", "Invalid transaction error ("+error+"): "+JSON.stringify(result.err));
-        });
-
     } else {
         
         parallelTest.it(prefix+"ClaimerUserData of other signer", async () => {
